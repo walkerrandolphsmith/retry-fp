@@ -1,0 +1,15 @@
+{
+   "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "editor.renderWhitespace": "all",
+  "debug.internalConsoleOptions": "neverOpen",
+  "azureFunctions.deploySubpath": "api",
+  "azureFunctions.projectLanguage": "TypeScript",
+  "azureFunctions.projectRuntime": "~4",
+  "azureFunctions.projectLanguageModel": 4,
+  "jest.showCoverageOnLoad": true,
+  "jest.autoRun": "watch"
+}
