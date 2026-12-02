@@ -1,0 +1,47 @@
+# Publishes retry-fp to npm when a v* tag is pushed (e.g. via `npm version` + `git push --tags`).
+#
+# Uses npm trusted publishing (OIDC): no npm token is stored in this repository.
+# Trusted publishing must be configured on npmjs.com AFTER the first manual publish:
+#   npmjs.com -> retry-fp -> Settings -> Trusted Publisher -> GitHub Actions
+#   repository: walkerrandolphsmith/retry-fp, workflow: release.yml
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: yarn
+
+      # Trusted publishing (OIDC) needs npm >= 11.5.1.
+      - run: npm install -g npm@latest
+
+      - name: Check tag matches package.json version
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${PKG_VERSION}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version v${PKG_VERSION}"
+            exit 1
+          fi
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn test --ci
+
+      - run: yarn build
+
+      - run: npm publish --provenance --access public
