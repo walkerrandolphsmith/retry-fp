@@ -1,6 +1,6 @@
 # retry-fp
 
-![Hero Image](./docs/hero.webp)
+![Hero Image](./docs/hero.jpeg)
 
 A flexible, functional-style async retry utility with composable predicates and delay strategies — designed to simplify robust retry logic in JavaScript/TypeScript.
 
